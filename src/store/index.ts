@@ -1,5 +1,6 @@
 import { createStore } from 'vuex'
 import { localSave, localRead, getBreadCrumbList, getMenuByRouter } from '@/libs/util'
+import { wheelGestureIcons } from '@/libs/wheelGestures'
 import routers from '@/router/routers'
 
 import type { MenuItem } from '@/types'
@@ -71,11 +72,10 @@ export default createStore({
     setSettings (state, settings: { cfg: Record<string, unknown>; gestures: Record<string, unknown> }) {
       const compatSettings = handleVersionCompat(settings)
       state.cfg = compatSettings.cfg
-      state.gestures = compatSettings.gestures
-      // 添加 WheelSwitch 手势
-      if (state.gestures.placeholder) {
-        state.gestures.WheelSwitchUp = state.gestures.placeholder
-        state.gestures.WheelSwitchDown = state.gestures.placeholder
+      state.gestures = {
+        ...(compatSettings.gestures || {}),
+        WheelSwitchUp: wheelGestureIcons.WheelSwitchUp,
+        WheelSwitchDown: wheelGestureIcons.WheelSwitchDown
       }
     },
     updateConfig (state, payload: { key: string; value: unknown }) {

@@ -1,3 +1,5 @@
+import { wheelGestureIcons } from '@/libs/wheelGestures'
+
 export default {
   state: {
     cfg: {
@@ -49,9 +51,11 @@ export default {
         }
       }
       state.cfg = settings.cfg
-      state.gestures = settings.gestures
-      state.gestures['WheelSwitchUp'] = state.gestures['placeholder']
-      state.gestures['WheelSwitchDown'] = state.gestures['placeholder']
+      state.gestures = {
+        ...(settings.gestures || {}),
+        WheelSwitchUp: wheelGestureIcons.WheelSwitchUp,
+        WheelSwitchDown: wheelGestureIcons.WheelSwitchDown
+      }
     },
     updateConfig (state, payload) {
       if (state.cfg && typeof state.cfg === 'object') {

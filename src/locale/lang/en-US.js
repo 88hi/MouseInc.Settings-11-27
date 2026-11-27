@@ -137,6 +137,11 @@ export default {
   no_gestures: 'No Gestures',
   no_gestures_desc: 'No gestures defined yet, please enable gesture function first',
   enable_gesture: 'Enable Gesture',
+  wheel_gestures: 'Wheel Gestures',
+  wheel_gestures_desc: 'Gestures triggered by scrolling while holding the right mouse button (requires Mouse Gesture & Wheel Switch)',
+  wheel_switch_up: 'Hold Right-Click + Scroll Up',
+  wheel_switch_down: 'Hold Right-Click + Scroll Down',
+  builtin_gesture: 'Built-in',
 
   match_tips: 'The gesture here will take effect for all programs without special settings. ',
   match_warning: 'Are you sure to delete this item? ',

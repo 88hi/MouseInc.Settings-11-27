@@ -13,10 +13,13 @@
         :label="index"
       >
         <div class="option-container">
-          <div class="gesture-preview" v-if="index !== 'WheelSwitchUp' && index !== 'WheelSwitchDown'">
+          <div class="gesture-preview" v-if="gesture">
             <img :src="gesture" class="gesture-img" />
           </div>
-          <span class="gesture-name">{{ index }}</span>
+          <div class="gesture-label">
+            <span class="gesture-name">{{ index }}</span>
+            <span v-if="getWheelLabel(index)" class="gesture-hint">{{ getWheelLabel(index) }}</span>
+          </div>
         </div>
       </el-option>
     </el-select>
@@ -26,6 +29,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useStore } from 'vuex'
+import { useI18n } from 'vue-i18n'
+import { wheelGestureIcons } from '@/libs/wheelGestures'
 
 defineProps<{
   modelValue: string
@@ -36,6 +41,7 @@ const emit = defineEmits<{
 }>()
 
 const store = useStore()
+const { t } = useI18n()
 
 const gestures = computed(() => store.getters.gestures)
 
@@ -46,8 +52,20 @@ const validGestures = computed(() => {
       result[k] = gestures.value[k]
     }
   }
+  if (!result.WheelSwitchUp) {
+    result.WheelSwitchUp = wheelGestureIcons.WheelSwitchUp
+  }
+  if (!result.WheelSwitchDown) {
+    result.WheelSwitchDown = wheelGestureIcons.WheelSwitchDown
+  }
   return result
 })
+
+const getWheelLabel = (sign: string): string => {
+  if (sign === 'WheelSwitchUp') return t('wheel_switch_up')
+  if (sign === 'WheelSwitchDown') return t('wheel_switch_down')
+  return ''
+}
 
 const onchange = (val: string) => {
   emit('update:modelValue', val)
@@ -70,7 +88,7 @@ const onchange = (val: string) => {
 .gesture-preview {
   display: flex;
   align-items: center;
-  
+
   .gesture-img {
     width: 28px;
     height: 28px;
@@ -78,10 +96,22 @@ const onchange = (val: string) => {
   }
 }
 
+.gesture-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .gesture-name {
   color: var(--text-secondary);
   font-family: monospace;
   font-size: 13px;
+}
+
+.gesture-hint {
+  color: var(--text-tertiary, var(--text-secondary));
+  font-size: 12px;
+  opacity: 0.85;
 }
 
 .full-width {

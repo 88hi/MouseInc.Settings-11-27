@@ -137,6 +137,11 @@ export default {
   no_gestures: '暂无手势',
   no_gestures_desc: '还没有定义任何手势，请先启用手势功能',
   enable_gesture: '启用手势',
+  wheel_gestures: '滚轮手势',
+  wheel_gestures_desc: '按住鼠标右键时滚动滚轮触发的手势（需开启鼠标手势和滚轮快切）',
+  wheel_switch_up: '按住右键向上滚动',
+  wheel_switch_down: '按住右键向下滚动',
+  builtin_gesture: '内置',
 
   match_tips: '在没有特别设置的情况下，这里的手势动作会对全部程序生效。',
   match_warning: '确定删除此项吗？',

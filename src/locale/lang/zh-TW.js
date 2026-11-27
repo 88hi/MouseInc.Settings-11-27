@@ -137,6 +137,11 @@ export default {
   no_gestures: '暫無手勢',
   no_gestures_desc: '還沒有定義任何手勢，請先啟用手勢功能',
   enable_gesture: '啟用手勢',
+  wheel_gestures: '滾輪手勢',
+  wheel_gestures_desc: '按住滑鼠右鍵時滾動滾輪觸發的手勢（需開啟滑鼠手勢和滾輪切換）',
+  wheel_switch_up: '按住右鍵向上滾動',
+  wheel_switch_down: '按住右鍵向下滾動',
+  builtin_gesture: '內建',
 
   match_tips: '在沒有特別設定的情況下，這裡的手勢會對全部程式生效。',
   match_warning: '確定刪除此項目嗎？',
