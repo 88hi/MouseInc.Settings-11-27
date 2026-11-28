@@ -147,6 +147,7 @@ import Language from './components/language'
 import { js_beautify } from 'js-beautify/js/lib/beautify.js'
 import config from '@/config'
 import { setTitle, getParams } from '@/libs/util'
+import { ensureBrowserSupport } from '@/store'
 import type { MenuItem, Config, AppRoute } from '@/types'
 
 const store = useStore()
@@ -330,9 +331,10 @@ const setupWebSocket = () => {
         loadingInstance.value.close()
       }
 
+      const patched = ensureBrowserSupport(message.data.cfg)
       init.value = true
       skipNextModifiedCheck.value = true
-      modified.value = false
+      modified.value = patched
       store.dispatch('setSettings', message.data)
 
       // 更新版本号
@@ -348,8 +350,9 @@ const setupWebSocket = () => {
       ElMessage.success(t('reset_ok'))
       resetLoading.value = false
       resetWarning.value = false
+      const patched = ensureBrowserSupport(message.data.cfg)
       skipNextModifiedCheck.value = true
-      modified.value = false
+      modified.value = patched
       store.dispatch('setSettings', message.data)
     }
   }

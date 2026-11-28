@@ -1,4 +1,5 @@
 import { wheelGestureIcons } from '@/libs/wheelGestures'
+import { ensureBrowserSupport } from '@/store'
 
 export default {
   state: {
@@ -50,6 +51,7 @@ export default {
           }
         }
       }
+      ensureBrowserSupport(settings.cfg)
       state.cfg = settings.cfg
       state.gestures = {
         ...(settings.gestures || {}),
